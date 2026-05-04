@@ -7,6 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AdminService } from '../../../core/services/admin.service';
 
@@ -22,6 +23,7 @@ import { AdminService } from '../../../core/services/admin.service';
         MatButtonModule,
         MatProgressSpinnerModule,
         MatDividerModule,
+        MatIconModule,
     ],
     templateUrl: './clinic-create.component.html',
     styleUrls: ['./clinic-create.component.scss']
