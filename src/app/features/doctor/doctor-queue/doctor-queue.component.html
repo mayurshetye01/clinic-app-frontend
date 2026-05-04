@@ -1,0 +1,46 @@
+<div class="page-container">
+    <h2>Live Queue</h2>
+
+    @if (loading) {
+    <div style="text-align:center;padding:40px;">
+        <mat-spinner diameter="40" style="margin:0 auto;"></mat-spinner>
+    </div>
+    } @else if (queue) {
+    <div class="stats-row">
+        <mat-card class="stat-card">
+            <div class="stat-number">{{ queue.currentToken }}</div>
+            <div class="stat-label">Now Seeing</div>
+        </mat-card>
+        <mat-card class="stat-card waiting">
+            <div class="stat-number">{{ queue.totalWaiting }}</div>
+            <div class="stat-label">Waiting</div>
+        </mat-card>
+        <mat-card class="stat-card seen">
+            <div class="stat-number">{{ queue.totalSeen }}</div>
+            <div class="stat-label">Seen</div>
+        </mat-card>
+    </div>
+
+    <p style="color:#9e9e9e;font-size:12px;text-align:right;margin-top:0;">
+        Auto-refreshes every 30s
+    </p>
+
+    @for (item of queue.queue; track item.walkinId) {
+    <mat-card [class.current-card]="item.tokenNumber === queue.currentToken && item.status === 'SEEN'">
+        <mat-card-content>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <div class="token-badge">{{ item.tokenNumber }}</div>
+                <div style="flex:1;">
+                    <div style="font-weight:500;">{{ item.patientName }}</div>
+                </div>
+                <span class="status-chip {{ item.status }}">{{ item.status | visitStatus }}</span>
+            </div>
+        </mat-card-content>
+    </mat-card>
+    }
+
+    @if (queue.queue.length === 0) {
+    <p style="color:#757575;text-align:center;">No patients in the queue today.</p>
+    }
+    }
+</div>

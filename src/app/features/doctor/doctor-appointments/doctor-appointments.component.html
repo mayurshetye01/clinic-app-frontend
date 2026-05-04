@@ -1,0 +1,34 @@
+<div class="page-container">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
+        <h2 style="margin:0;">Appointments</h2>
+        <mat-form-field appearance="outline" style="margin-bottom:-1.25em;">
+            <mat-label>Date</mat-label>
+            <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate" (dateChange)="onDateChange()" />
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+    </div>
+
+    @if (loading) {
+    <div style="text-align:center;padding:40px;">
+        <mat-spinner diameter="40" style="margin:0 auto;"></mat-spinner>
+    </div>
+    } @else if (appointments.length === 0) {
+    <p style="color:#757575;text-align:center;">No appointments for this date.</p>
+    } @else {
+    @for (appt of appointments; track appt.appointmentId) {
+    <mat-card>
+        <mat-card-content>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <div class="time-label">{{ appt.scheduledTime }}</div>
+                <div style="flex:1;">
+                    <div style="font-weight:500;">{{ appt.patientName }}</div>
+                    <div style="color:#757575;font-size:13px;">{{ appt.patientPhone }}</div>
+                </div>
+                <span class="status-chip {{ appt.status }}">{{ appt.status | visitStatus }}</span>
+            </div>
+        </mat-card-content>
+    </mat-card>
+    }
+    }
+</div>

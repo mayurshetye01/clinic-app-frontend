@@ -1,0 +1,44 @@
+<div class="page-container">
+    <h2>Monthly Summaries</h2>
+
+    @if (loading) {
+    <div style="text-align:center;padding:40px;">
+        <mat-spinner diameter="40" style="margin:0 auto;"></mat-spinner>
+    </div>
+    } @else if (summaries.length === 0) {
+    <p style="color:#757575;text-align:center;">No summaries available yet.</p>
+    } @else {
+    @for (s of summaries; track s.month + '-' + s.year) {
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>{{ monthLabel(s) }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div class="summary-grid">
+                <div class="summary-metric">
+                    <div class="metric-value">{{ s.totalPatients }}</div>
+                    <div class="metric-label">Total Patients</div>
+                </div>
+                <div class="summary-metric">
+                    <div class="metric-value">{{ s.newPatients }}</div>
+                    <div class="metric-label">New</div>
+                </div>
+                <div class="summary-metric">
+                    <div class="metric-value">{{ s.returningPatients }}</div>
+                    <div class="metric-label">Returning</div>
+                </div>
+                <div class="summary-metric warn">
+                    <div class="metric-value">{{ s.appointmentNoshows }}</div>
+                    <div class="metric-label">No-shows</div>
+                </div>
+            </div>
+            @if (s.busiestDay) {
+            <div style="margin-top:8px;font-size:13px;color:#616161;">
+                Busiest day: <strong>{{ s.busiestDay }}</strong>
+            </div>
+            }
+        </mat-card-content>
+    </mat-card>
+    }
+    }
+</div>

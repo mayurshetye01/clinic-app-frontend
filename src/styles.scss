@@ -1,0 +1,78 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$primary: mat.define-palette(mat.$indigo-palette, 700);
+$accent: mat.define-palette(mat.$teal-palette, 500);
+$warn: mat.define-palette(mat.$red-palette);
+
+$theme: mat.define-light-theme((
+        color: (primary: $primary, accent: $accent, warn: $warn),
+        typography: mat.define-typography-config(),
+        density: 0,
+));
+
+@include mat.all-component-themes($theme);
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background-color: #f5f5f5;
+}
+
+.page-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.mat-mdc-card {
+  margin-bottom: 12px;
+}
+
+.error-message {
+  color: #d32f2f;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.success-snack {
+  --mdc-snackbar-container-color: #388e3c;
+  --mdc-snackbar-supporting-text-color: #fff;
+}
+
+.error-snack {
+  --mdc-snackbar-container-color: #d32f2f;
+  --mdc-snackbar-supporting-text-color: #fff;
+}
+
+.status-chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+
+  &.WAITING    { background: #fff9c4; color: #f57f17; }
+  &.SEEN       { background: #c8e6c9; color: #2e7d32; }
+  &.LEFT       { background: #eeeeee; color: #616161; }
+  &.SCHEDULED  { background: #e3f2fd; color: #1565c0; }
+  &.SHOWED_UP  { background: #c8e6c9; color: #2e7d32; }
+  &.CANCELLED  { background: #ffcdd2; color: #c62828; }
+  &.RESCHEDULED{ background: #f3e5f5; color: #6a1b9a; }
+}

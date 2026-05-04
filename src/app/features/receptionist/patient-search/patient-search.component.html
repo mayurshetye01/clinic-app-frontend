@@ -1,0 +1,79 @@
+<div class="page-container">
+    <h2>Patient Search</h2>
+
+    <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Search by name or phone</mat-label>
+        <input matInput [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()" />
+        <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    @if (searching) {
+        <div style="text-align:center;padding:20px;">
+            <mat-spinner diameter="32" style="margin:0 auto;"></mat-spinner>
+        </div>
+    }
+
+    @if (!selectedPatient && results.length > 0) {
+        <mat-card>
+            <mat-list>
+                @for (patient of results; track patient.patientId; let last = $last) {
+                    <mat-list-item (click)="selectPatient(patient)" class="patient-item">
+                        <div style="display:flex;flex-direction:column;width:100%;padding:4px 0;">
+                            <div style="font-weight:500;">{{ patient.name }}</div>
+                            <div style="color:#757575;font-size:13px;">{{ patient.phone }}</div>
+                            <div style="color:#9e9e9e;font-size:12px;">
+                                Last visit: {{ patient.lastVisitDate | date:'mediumDate' }}
+                            </div>
+                        </div>
+                    </mat-list-item>
+                    @if (!last) { <mat-divider></mat-divider> }
+                }
+            </mat-list>
+        </mat-card>
+    }
+
+    @if (loadingDetail) {
+        <div style="text-align:center;padding:20px;">
+            <mat-spinner diameter="32" style="margin:0 auto;"></mat-spinner>
+        </div>
+    }
+
+    @if (selectedPatient) {
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>{{ selectedPatient.name }}</mat-card-title>
+                <mat-card-subtitle>{{ selectedPatient.phone }}</mat-card-subtitle>
+                <button mat-icon-button style="margin-left:auto;" (click)="clearSelection()">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </mat-card-header>
+            <mat-card-content>
+                <div style="display:flex;gap:24px;margin-bottom:12px;font-size:13px;color:#616161;">
+                    <div>First visit: <strong>{{ selectedPatient.firstVisitDate | date:'mediumDate' }}</strong></div>
+                    <div>Last visit: <strong>{{ selectedPatient.lastVisitDate | date:'mediumDate' }}</strong></div>
+                </div>
+
+                <div style="font-weight:600;margin-bottom:8px;">Visit History</div>
+
+                @if (selectedPatient.visits.length === 0) {
+                    <p style="color:#9e9e9e;font-size:13px;">No visits recorded.</p>
+                } @else {
+                    <mat-list>
+                        @for (visit of selectedPatient.visits; track visit.visitId; let last = $last) {
+                            <mat-list-item>
+                                <div style="display:flex;align-items:center;gap:10px;width:100%;padding:4px 0;">
+                                    <div style="flex:1;">
+                                        <div style="font-size:13px;">{{ visit.visitDate | date:'mediumDate' }}</div>
+                                        <div style="font-size:12px;color:#9e9e9e;">{{ visit.visitType | visitStatus }}</div>
+                                    </div>
+                                    <span class="status-chip {{ visit.status }}">{{ visit.status | visitStatus }}</span>
+                                </div>
+                            </mat-list-item>
+                            @if (!last) { <mat-divider></mat-divider> }
+                        }
+                    </mat-list>
+                }
+            </mat-card-content>
+        </mat-card>
+    }
+</div>

@@ -1,0 +1,118 @@
+<div class="page-container">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <a mat-icon-button routerLink="/admin/clinics">
+            <mat-icon>arrow_back</mat-icon>
+        </a>
+        <h2 style="margin:0;">New Clinic</h2>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+        <mat-card>
+            <mat-card-header><mat-card-title>Clinic Details</mat-card-title></mat-card-header>
+            <mat-card-content>
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Clinic Name</mat-label>
+                    <input matInput formControlName="name" />
+                    @if (form.get('name')?.invalid && form.get('name')?.touched) {
+                    <mat-error>Required</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Doctor Name</mat-label>
+                    <input matInput formControlName="doctorName" />
+                    @if (form.get('doctorName')?.invalid && form.get('doctorName')?.touched) {
+                    <mat-error>Required</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Address</mat-label>
+                    <input matInput formControlName="address" />
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Town</mat-label>
+                    <input matInput formControlName="town" />
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Clinic Phone</mat-label>
+                    <input matInput formControlName="phone" />
+                </mat-form-field>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card>
+            <mat-card-header><mat-card-title>Doctor Login</mat-card-title></mat-card-header>
+            <mat-card-content>
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Username</mat-label>
+                    <input matInput formControlName="doctorUsername" />
+                    @if (form.get('doctorUsername')?.invalid && form.get('doctorUsername')?.touched) {
+                    <mat-error>Required</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Password</mat-label>
+                    <input matInput type="password" formControlName="doctorPassword" />
+                    @if (form.get('doctorPassword')?.invalid && form.get('doctorPassword')?.touched) {
+                    <mat-error>Min 6 characters</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Doctor Phone</mat-label>
+                    <input matInput formControlName="doctorPhone" />
+                </mat-form-field>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card>
+            <mat-card-header><mat-card-title>Receptionist Login</mat-card-title></mat-card-header>
+            <mat-card-content>
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Receptionist Name</mat-label>
+                    <input matInput formControlName="receptionistName" />
+                    @if (form.get('receptionistName')?.invalid && form.get('receptionistName')?.touched) {
+                    <mat-error>Required</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Username</mat-label>
+                    <input matInput formControlName="receptionistUsername" />
+                    @if (form.get('receptionistUsername')?.invalid && form.get('receptionistUsername')?.touched) {
+                    <mat-error>Required</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Password</mat-label>
+                    <input matInput type="password" formControlName="receptionistPassword" />
+                    @if (form.get('receptionistPassword')?.invalid && form.get('receptionistPassword')?.touched) {
+                    <mat-error>Min 6 characters</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Receptionist Phone</mat-label>
+                    <input matInput formControlName="receptionistPhone" />
+                </mat-form-field>
+            </mat-card-content>
+        </mat-card>
+
+        <div style="display:flex;gap:12px;margin-top:8px;">
+            <button mat-stroked-button type="button" routerLink="/admin/clinics">Cancel</button>
+            <button mat-raised-button color="primary" type="submit" [disabled]="loading">
+                @if (loading) {
+                <mat-spinner diameter="18" style="display:inline-block;margin-right:6px;"></mat-spinner>
+                }
+                Create Clinic
+            </button>
+        </div>
+
+    </form>
+</div>

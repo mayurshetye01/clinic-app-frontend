@@ -1,0 +1,66 @@
+<div class="page-container">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <a mat-icon-button routerLink="/receptionist/appointments">
+            <mat-icon>arrow_back</mat-icon>
+        </a>
+        <h2 style="margin:0;">New Appointment</h2>
+    </div>
+
+    <mat-card>
+        <mat-card-content>
+            <form [formGroup]="form" (ngSubmit)="submit()">
+
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Patient Phone</mat-label>
+                    <input matInput formControlName="patientPhone" placeholder="10-digit mobile number" />
+                    @if (patientLookupStatus === 'found') {
+                    <mat-hint style="color:#2e7d32;">✓ Existing patient found</mat-hint>
+                    }
+                    @if (patientLookupStatus === 'new') {
+                    <mat-hint style="color:#f57f17;">New patient — enter name below</mat-hint>
+                    }
+                    @if (form.get('patientPhone')?.invalid && form.get('patientPhone')?.touched) {
+                    <mat-error>Enter a valid 10-digit phone number</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Patient Name</mat-label>
+                    <input matInput formControlName="patientName" />
+                    @if (form.get('patientName')?.invalid && form.get('patientName')?.touched) {
+                    <mat-error>Required</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Date</mat-label>
+                    <input matInput [matDatepicker]="picker" formControlName="scheduledDate" [min]="minDate" />
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                    @if (form.get('scheduledDate')?.invalid && form.get('scheduledDate')?.touched) {
+                    <mat-error>Required</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Time (HH:MM)</mat-label>
+                    <input matInput formControlName="scheduledTime" placeholder="09:30" />
+                    @if (form.get('scheduledTime')?.invalid && form.get('scheduledTime')?.touched) {
+                    <mat-error>Enter time in HH:MM format</mat-error>
+                    }
+                </mat-form-field>
+
+                <div style="display:flex;gap:12px;margin-top:8px;">
+                    <button mat-stroked-button type="button" routerLink="/receptionist/appointments">Cancel</button>
+                    <button mat-raised-button color="primary" type="submit" [disabled]="loading">
+                        @if (loading) {
+                        <mat-spinner diameter="18" style="display:inline-block;margin-right:6px;"></mat-spinner>
+                        }
+                        Create Appointment
+                    </button>
+                </div>
+
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>

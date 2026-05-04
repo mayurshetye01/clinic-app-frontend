@@ -1,0 +1,51 @@
+<div class="page-container">
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+        <h2 style="margin:0;flex:1;">Appointments</h2>
+        <mat-form-field appearance="outline" style="margin-bottom:-1.25em;">
+            <mat-label>Date</mat-label>
+            <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate" (dateChange)="onDateChange()" />
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+        <a mat-raised-button color="primary" routerLink="/receptionist/appointments/new">
+            <mat-icon>add</mat-icon> New
+        </a>
+    </div>
+
+    @if (loading) {
+    <div style="text-align:center;padding:40px;">
+        <mat-spinner diameter="40" style="margin:0 auto;"></mat-spinner>
+    </div>
+    } @else if (appointments.length === 0) {
+    <p style="color:#757575;text-align:center;">No appointments for this date.</p>
+    } @else {
+    @for (appt of appointments; track appt.appointmentId) {
+    <mat-card>
+        <mat-card-content>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div class="time-label">{{ appt.scheduledTime }}</div>
+                <div style="flex:1;min-width:120px;">
+                    <div style="font-weight:500;">{{ appt.patientName }}</div>
+                    <div style="color:#757575;font-size:13px;">{{ appt.patientPhone }}</div>
+                </div>
+                <span class="status-chip {{ appt.status }}">{{ appt.status | visitStatus }}</span>
+            </div>
+
+            @if (isActionable(appt)) {
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                <button mat-stroked-button color="primary" (click)="markShowedUp(appt)">
+                    <mat-icon>check</mat-icon> Showed Up
+                </button>
+                <button mat-stroked-button (click)="openReschedule(appt)">
+                    <mat-icon>schedule</mat-icon> Reschedule
+                </button>
+                <button mat-stroked-button color="warn" (click)="cancelAppointment(appt)">
+                    <mat-icon>close</mat-icon> Cancel
+                </button>
+            </div>
+            }
+        </mat-card-content>
+    </mat-card>
+    }
+    }
+</div>

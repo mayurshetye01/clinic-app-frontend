@@ -1,0 +1,57 @@
+<div class="page-container">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h2 style="margin:0;">Today's Queue</h2>
+        <div style="display:flex;gap:8px;">
+            <button mat-stroked-button color="primary" (click)="openAddWalkin()">
+                <mat-icon>person_add</mat-icon> Walk-in
+            </button>
+            <button mat-raised-button color="primary" (click)="nextPatient()" [disabled]="advancing">
+                <mat-icon>skip_next</mat-icon> Next
+            </button>
+        </div>
+    </div>
+
+    @if (loading) {
+    <div style="text-align:center;padding:40px;">
+        <mat-spinner diameter="40" style="margin:0 auto;"></mat-spinner>
+    </div>
+    } @else if (queue) {
+    <div class="stats-row">
+        <mat-card class="stat-card">
+            <div class="stat-number primary">{{ queue.currentToken }}</div>
+            <div class="stat-label">Now Seeing</div>
+        </mat-card>
+        <mat-card class="stat-card">
+            <div class="stat-number warning">{{ queue.totalWaiting }}</div>
+            <div class="stat-label">Waiting</div>
+        </mat-card>
+        <mat-card class="stat-card">
+            <div class="stat-number success">{{ queue.totalSeen }}</div>
+            <div class="stat-label">Seen</div>
+        </mat-card>
+    </div>
+
+    @for (item of queue.queue; track item.walkinId) {
+    <mat-card [class.current-card]="item.tokenNumber === queue.currentToken && item.status === 'SEEN'">
+        <mat-card-content>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <div class="token-badge">{{ item.tokenNumber }}</div>
+                <div style="flex:1;">
+                    <div style="font-weight:500;">{{ item.patientName }}</div>
+                </div>
+                <span class="status-chip {{ item.status }}">{{ item.status | visitStatus }}</span>
+                @if (item.status === 'WAITING') {
+                <button mat-stroked-button color="warn" (click)="markLeft(item.walkinId, item.patientName)">
+                    Left
+                </button>
+                }
+            </div>
+        </mat-card-content>
+    </mat-card>
+    }
+
+    @if (queue.queue.length === 0) {
+    <p style="color:#757575;text-align:center;">No patients today.</p>
+    }
+    }
+</div>

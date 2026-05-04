@@ -1,0 +1,48 @@
+<div class="page-container">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <h2 style="margin:0;">All Clinics</h2>
+        <a mat-raised-button color="primary" routerLink="/admin/clinics/new">
+            <mat-icon>add</mat-icon> New Clinic
+        </a>
+    </div>
+
+    @if (loading) {
+    <div style="text-align:center;padding:40px;">
+        <mat-spinner diameter="40" style="margin:0 auto;"></mat-spinner>
+    </div>
+    } @else if (clinics.length === 0) {
+    <p style="color:#757575;text-align:center;">No clinics yet. Create the first one.</p>
+    } @else {
+    @for (clinic of clinics; track clinic.clinicId) {
+    <mat-card>
+        <mat-card-content>
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+                <div>
+                    <div style="font-weight:600;font-size:16px;">{{ clinic.name }}</div>
+                    <div style="color:#616161;font-size:13px;">{{ clinic.doctorName }}</div>
+                    @if (clinic.town) {
+                    <div style="color:#9e9e9e;font-size:12px;">{{ clinic.town }}</div>
+                    }
+                    @if (clinic.phone) {
+                    <div style="color:#9e9e9e;font-size:12px;">{{ clinic.phone }}</div>
+                    }
+                    <div style="margin-top:6px;">
+                <span class="status-chip" [class]="clinic.active ? 'SHOWED_UP' : 'CANCELLED'">
+                  {{ clinic.active ? 'Active' : 'Inactive' }}
+                </span>
+                    </div>
+                    <div style="color:#bdbdbd;font-size:11px;margin-top:4px;">
+                        Created {{ clinic.createdAt | date:'mediumDate' }}
+                    </div>
+                </div>
+                <button mat-stroked-button
+                        [color]="clinic.active ? 'warn' : 'primary'"
+                        (click)="toggleActive(clinic)">
+                    {{ clinic.active ? 'Deactivate' : 'Activate' }}
+                </button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+    }
+    }
+</div>
